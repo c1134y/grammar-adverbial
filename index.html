@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>语法复习：状语从句</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(135deg, #fff5f7 0%, #f0f9ff 50%, #fffbeb 100%);
+    min-height: 100vh;
+    color: #4a4a4a;
+    line-height: 1.8;
+    padding-left: 70px;
+    padding-top: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+  
+  /* 固定左侧导航栏 */
+  .nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 60px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    transition: width 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .nav-bar.open {
+    width: 200px;
+  }
+  .nav-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 10px;
+    cursor: pointer;
+  }
+  .nav-bar.open .nav-header {
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+  .nav-title {
+    font-size: 0.9em;
+    color: #e88c6a;
+    font-weight: bold;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+  }
+  .nav-bar.open .nav-title {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0;
+    font-size: 1.1em;
+  }
+  .nav-toggle {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: #ffd1dc;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    margin-top: 15px;
+  }
+  .nav-toggle:hover { background: #ffb6c1; }
+  .nav-toggle .icon {
+    width: 20px;
+    height: 20px;
+    position: relative;
+  }
+  .nav-toggle .icon::before,
+  .nav-toggle .icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #c45c7a;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-toggle .icon::before { top: 4px; }
+  .nav-toggle .icon::after { bottom: 4px; }
+  .nav-toggle.active .icon::before { transform: rotate(45deg); top: 8px; }
+  .nav-toggle.active .icon::after { transform: rotate(-45deg); bottom: 9px; }
+  
+  .nav-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+  }
+  .nav-bar.open .nav-content {
+    opacity: 1;
+    visibility: visible;
+    padding: 10px 15px;
+  }
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nav-btn {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 20px;
+    background: #ffe4e1;
+    color: #c4786a;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+  }
+  .nav-btn:hover {
+    background: #ffcdd2;
+    transform: scale(1.05);
+  }
+  
+  /* 标题 */
+  .header {
+    text-align: center;
+    padding: 30px 20px;
+  }
+  h1 {
+    font-size: 2.2em;
+    color: #e88c6a;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    color: #a8a8a8;
+    font-size: 1.1em;
+  }
+  
+  /* 卡片样式 */
+  .card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    border: 1px solid rgba(255,255,255,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ffb6c1, #ffd700, #98fb98, #87ceeb);
+    border-radius: 24px 24px 0 0;
+  }
+  
+  h2 {
+    color: #e88c6a;
+    font-size: 1.5em;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: white;
+  }
+  .icon-time { background: #ffb6c1; }
+  .icon-reason { background: #b8d4e3; }
+  .icon-place { background: #98ddca; }
+  .icon-purpose { background: #ffd700; }
+  .icon-result { background: #ffb347; }
+  .icon-condition { background: #87ceeb; }
+  .icon-concession { background: #dda0dd; }
+  .icon-manner { background: #98fb98; }
+  .icon-comparison { background: #f0e68c; }
+  .icon-notes { background: #ff6b6b; }
+  
+  h3 {
+    color: #7db9a8;
+    font-size: 1.2em;
+    margin: 20px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid #7db9a8;
+  }
+  
+  .intro {
+    background: linear-gradient(135deg, #fff0f3, #f0f8ff);
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    font-size: 1.05em;
+  }
+  
+  .keywords {
+    background: #fff8f0;
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin: 12px 0;
+    border-left: 4px solid #ffd699;
+  }
+  .keywords strong { color: #e88c6a; }
+  
+  .note {
+    background: #fff0f0;
+    padding: 14px 18px;
+    border-radius: 14px;
+    margin: 12px 0;
+    border-left: 4px solid #ff9999;
+    color: #c45c5c;
+  }
+  .note strong { color: #d44; }
+  
+  /* 例句 */
+  .example {
+    background: #f8fffe;
+    padding: 16px 20px;
+    border-radius: 14px;
+    margin: 10px 0;
+    border-left: 4px solid #98ddca;
+  }
+  .example .en {
+    color: #5a8a7a;
+    font-size: 1.05em;
+    margin-bottom: 6px;
+  }
+  .example .cn {
+    color: #888;
+    font-size: 0.95em;
+  }
+  
+  /* 练习区域 */
+  .practice-title {
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    color: #5c6bc0;
+    padding: 12px 20px;
+    border-radius: 16px;
+    margin: 24px 0 16px;
+    font-weight: bold;
+    font-size: 1.1em;
+    display: inline-block;
+  }
+  
+  .question {
+    background: #fafafa;
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin: 12px 0;
+    border: 2px dashed #e0e0e0;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+  .question:hover {
+    border-color: #ffb6c1;
+    background: #fff5f7;
+  }
+  .question .q-num {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background: #ffd1dc;
+    color: #c45c7a;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-size: 0.85em;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .question .q-text { color: #555; }
+  .question .options {
+    margin: 8px 0 8px 38px;
+    color: #777;
+    font-size: 0.95em;
+  }
+  .question .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.8em;
+    margin-right: 8px;
+  }
+  .tag-danger { background: #ffebee; color: #c62828; }
+  .tag-new { background: #f3e5f5; color: #7b1fa2; }
+  
+  /* 答案 - 点击显示 */
+  .answer {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+    border-radius: 12px;
+    border-left: 4px solid #81c784;
+    color: #4a7c59;
+    font-size: 0.95em;
+    animation: fadeIn 0.4s ease;
+  }
+  .answer.show { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .answer-hint {
+    color: #bbb;
+    font-size: 0.85em;
+    margin-top: 8px;
+    text-align: center;
+  }
+  .question.revealed {
+    border-color: #81c784;
+    background: #f8fff8;
+  }
+  
+  /* 综合练习 */
+  .section-title {
+    background: linear-gradient(135deg, #ffe0b2, #ffccbc);
+    color: #e65100;
+    padding: 16px 24px;
+    border-radius: 20px;
+    font-size: 1.3em;
+    font-weight: bold;
+    text-align: center;
+    margin: 40px 0 20px;
+  }
+  
+  /* 答案区 */
+  .answer-section {
+    background: linear-gradient(135deg, #e8f5e9, #fff8e1);
+    padding: 30px;
+    border-radius: 24px;
+    margin-top: 40px;
+  }
+  .answer-section h2 { color: #4a7c59; }
+  .answer-group {
+    margin: 16px 0;
+    padding: 16px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 14px;
+  }
+  .answer-group h4 {
+    color: #5c6bc0;
+    margin-bottom: 10px;
+    font-size: 1.05em;
+  }
+  .answer-item {
+    padding: 6px 0;
+    color: #555;
+    font-size: 0.95em;
+  }
+  
+  /* 总结 */
+  .summary-card {
+    background: linear-gradient(135deg, #fff3e0, #fce4ec);
+  }
+  .summary-card h2 { color: #e65100; }
+  .tip-item {
+    padding: 10px 16px;
+    margin: 8px 0;
+    background: rgba(255,255,255,0.7);
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .tip-item .tip-num {
+    width: 24px;
+    height: 24px;
+    background: #ffd1dc;
+    color: #c45c7a;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-size: 0.8em;
+    font-weight: bold;
+  }
+  .tip-item .tip-text { flex: 1; }
+  .tip-item strong { color: #e65100; }
+  
+  .time-plan {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .time-item {
+    background: rgba(255,255,255,0.8);
+    padding: 14px;
+    border-radius: 14px;
+    text-align: center;
+  }
+  .time-item .time-num {
+    font-size: 1.5em;
+    color: #e88c6a;
+    font-weight: bold;
+  }
+  .time-item .time-label { color: #888; font-size: 0.9em; }
+  
+  /* 底部 */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #bbb;
+    font-size: 0.9em;
+  }
+  
+  /* 滚动条 */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb { background: #ffd1dc; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #ffb6c1; }
+  
+  /* 回到顶部 */
+  .back-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: #ffd1dc;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2em;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    z-index: 100;
+    color: #c45c7a;
+    font-weight: bold;
+  }
+  .back-top:hover {
+    background: #ffb6c1;
+    transform: translateY(-3px);
+  }
+  
+  /* 文档下载区 */
+  .download-card {
+    background: linear-gradient(135deg, #e8f5e9, #fff3e0);
+    text-align: center;
+  }
+  .download-card h2 { color: #4a7c59; justify-content: center; }
+  .download-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  .pwd-input {
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    font-size: 1em;
+    width: 200px;
+    transition: all 0.3s;
+    outline: none;
+  }
+  .pwd-input:focus {
+    border-color: #81c784;
+    box-shadow: 0 0 10px rgba(129,199,132,0.3);
+  }
+  .pwd-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #81c784, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .pwd-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(76,175,80,0.4);
+  }
+  .download-area {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 16px;
+  }
+  .download-success {
+    color: #4caf50;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+  }
+  .success-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: #4caf50;
+    color: white;
+    border-radius: 50%;
+    line-height: 24px;
+    margin-right: 8px;
+  }
+  .download-link {
+    display: inline-block;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+    color: #c45c7a;
+    border-radius: 30px;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(255,182,193,0.4);
+  }
+  .download-link:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255,182,193,0.6);
+  }
+  .download-icon {
+    margin-right: 8px;
+    font-size: 1.2em;
+  }
+  .error-msg {
+    color: #e53935;
+    background: #ffebee;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 固定左侧导航栏 -->
+<div class="nav-bar" id="navBar">
+  <div class="nav-header" onclick="toggleNav()">
+    <span class="nav-title">状语从句导航</span>
+    <button class="nav-toggle" id="navToggle">
+      <span class="icon"></span>
+    </button>
+  </div>
+  <div class="nav-content" id="navContent">
+    <div class="nav-links">
+      <a href="#time" class="nav-btn">时间</a>
+      <a href="#reason" class="nav-btn">原因</a>
+      <a href="#place" class="nav-btn">地点</a>
+      <a href="#purpose" class="nav-btn">目的</a>
+      <a href="#result" class="nav-btn">结果</a>
+      <a href="#condition" class="nav-btn">条件</a>
+      <a href="#concession" class="nav-btn">让步</a>
+      <a href="#manner" class="nav-btn">方式</a>
+      <a href="#comparison" class="nav-btn">比较</a>
+      <a href="#notes" class="nav-btn">注意</a>
+      <a href="#practice" class="nav-btn">综合练习</a>
+      <a href="#answers" class="nav-btn">答案</a>
+      <a href="#download" class="nav-btn">下载</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- 标题 -->
+  <div class="header">
+    <h1>语法复习六：状语从句</h1>
+    <p class="subtitle">让语法学习变得轻松有趣</p>
+  </div>
+
+  <!-- 简介 -->
+  <div class="card">
+    <div class="intro">
+      由从句担任的状语，在句子中可修饰谓语（或其它动词）、形容词、副词或是整个句子，它可以用来表示时间、地点、原因、目的、结果、条件、方式、比较、让步等。状语从句是高考的重要考点，应重点掌握时间、让步、地点、条件、目的等状语从句。
+    </div>
+  </div>
+
+  <!-- 一、时间状语从句 -->
+  <div class="card" id="time">
+    <h2><span class="icon-box icon-time">1</span>（一）时间状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>when（当……时候）、as（当……时候，侧重动作同时发生）、while（在……期间）、whenever（每当）、after（在……之后）、before（在……之前）、till/until（直到）、since（自从）、once（一旦）、as soon as/the moment（一……就）、by the time（到……时候）、no sooner...than（一……就）、hardly/scarcely...when（刚……就）、every time（每次）
+    </div>
+    <div class="note">
+      <strong>注意：</strong>when强调"当……时"；as强调"当……时"（侧重两个动作同时发生）；while强调"在……期间"（侧重持续过程）。
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. When I came into the office, the teachers were having a meeting.</div>
+      <div class="cn">当我走进办公室时，老师们正在开会。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. As I was walking down the street, I met an old friend.</div>
+      <div class="cn">当我走在街上时，我遇到了一位老朋友。（as强调动作同时发生）</div>
+    </div>
+    <div class="example">
+      <div class="en">3. He started as soon as he received the news.</div>
+      <div class="cn">他一收到消息就出发了。</div>
+    </div>
+    <div class="example">
+      <div class="en">4. Once you see him, you will never forget him.</div>
+      <div class="cn">一旦你见到他，你就永远不会忘记他。</div>
+    </div>
+    <div class="example">
+      <div class="en">5. No sooner had I gone to bed than I went to sleep.</div>
+      <div class="cn">我一上床就睡着了。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">1</span><span class="q-text">I'll let you know ______ he comes back.</span>
+      <div class="options">A. before &nbsp; B. because &nbsp; C. as soon as &nbsp; D. although</div>
+      <div class="answer">答案：C（我一收到消息就出发了。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">2</span><span class="q-text">It is about ten years ______ I met you last.</span>
+      <div class="options">A. since &nbsp; B. for &nbsp; C. when &nbsp; D. as</div>
+      <div class="answer">答案：A（自从上次见到你大约有十年了。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">3</span><span class="q-text">No sooner had I got home ______ it began to rain.</span>
+      <div class="options">A. than &nbsp; B. when &nbsp; C. while &nbsp; D. as</div>
+      <div class="answer">答案：A（我一到家就开始下雨了。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 二、原因状语从句 -->
+  <div class="card" id="reason">
+    <h2><span class="icon-box icon-reason">2</span>（二）原因状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>because（因为，语气最强）、since（既然）、as（由于）、now that（既然）、for（并列连词，语气较弱）
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. He is disappointed because he didn't get the position.</div>
+      <div class="cn">他很失望，因为他没有得到那个职位。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. As it is raining, I will not go out.</div>
+      <div class="cn">由于下雨，我就不出去了。</div>
+    </div>
+    <div class="example">
+      <div class="en">3. Now that you mention it, I do remember.</div>
+      <div class="cn">既然你提到了，我确实记得。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">4</span><span class="q-text">划出状语从句并指出类型：Since you are very busy, I won't trouble you.</span>
+      <div class="answer">答案：Since you are very busy（原因状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">5</span><span class="q-text">He didn't come to the lecture, ______ he was very busy.</span>
+      <div class="options">A. because &nbsp; B. if &nbsp; C. when &nbsp; D. unless</div>
+      <div class="answer">答案：A（他没来听课，因为他很忙。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">6</span><span class="q-text">We'd better hurry ______ it is getting dark.</span>
+      <div class="options">A. and &nbsp; B. but &nbsp; C. as &nbsp; D. unless</div>
+      <div class="answer">答案：C（我们最好快点，因为天快黑了。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 三、地点状语从句 -->
+  <div class="card" id="place">
+    <h2><span class="icon-box icon-place">3</span>（三）地点状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>where（在……地方）、wherever（无论哪里）
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. Sit wherever you like.</div>
+      <div class="cn">请随便坐哪里都行。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. Make a mark where you have a question.</div>
+      <div class="cn">在有问题的地方做个标记。</div>
+    </div>
+    <div class="example">
+      <div class="en">3. Where there is water, there is life.</div>
+      <div class="cn">有水的地方就有生命。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">7</span><span class="q-text">We will work ______ we are needed.</span>
+      <div class="options">A. whenever &nbsp; B. because &nbsp; C. since &nbsp; D. wherever</div>
+      <div class="answer">答案：D（哪里需要我们，我们就在哪里工作。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">8</span><span class="q-text">划出状语从句并指出类型：I will find her wherever she may be.</span>
+      <div class="answer">答案：wherever she may be（地点状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">9</span><span class="q-text">The house stood ______ there had been a rock.</span>
+      <div class="options">A. which &nbsp; B. at which &nbsp; C. when &nbsp; D. where</div>
+      <div class="answer">答案：D（房子建在曾经有块岩石的地方。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 四、目的状语从句 -->
+  <div class="card" id="purpose">
+    <h2><span class="icon-box icon-purpose">4</span>（四）目的状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>so that（以便，从句谓语常有情态动词may/might/can/could）、in order that（为了）、in case（以防，以免）
+    </div>
+    <div class="note">
+      <strong>注意：</strong>so that和so as to均不能位于句首。目的状语从句谓语常含情态动词may/might/can/could/will/would等。
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. Speak clearly, so that they may understand you.</div>
+      <div class="cn">说清楚些，以便他们能听懂你的话。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. She has bought the book in order that she could follow the TV lessons.</div>
+      <div class="cn">她买了这本书，以便能跟上电视课程的进度。</div>
+    </div>
+    <div class="example">
+      <div class="en">3. He left early in case he should miss the train.</div>
+      <div class="cn">他早早出发，以免错过火车。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">10</span><span class="q-text">Read it aloud ______ the class can hear you.</span>
+      <div class="options">A. so that &nbsp; B. if &nbsp; C. when &nbsp; D. although</div>
+      <div class="answer">答案：A（大声朗读，以便全班都能听到。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">11</span><span class="q-text">划出状语从句并指出类型：He studied hard so that he could catch up with his classmates.</span>
+      <div class="answer">答案：so that he could catch up with his classmates（目的状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">12</span><span class="q-text">Helen listened carefully ______ she might discover exactly what she needed.</span>
+      <div class="options">A. in that &nbsp; B. in order that &nbsp; C. in case &nbsp; D. even though</div>
+      <div class="answer">答案：B（海伦仔细听，以便能准确发现她需要什么。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 五、结果状语从句 -->
+  <div class="card" id="result">
+    <h2><span class="icon-box icon-result">5</span>（五）结果状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>so that（结果，从句谓语一般没有情态动词）、so...that（如此……以至于）、such...that（如此……以至于）
+    </div>
+    <div class="note">
+      <strong>注意：</strong>so修饰形容词/副词，such修饰名词。such + a/an + adj. + n. = so + adj. + a/an + n.
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. She was ill, so that she didn't attend the meeting.</div>
+      <div class="cn">她病了，结果没能参加会议。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. He was so excited that he could not say a word.</div>
+      <div class="cn">他太激动了，以至于一句话都说不出来。</div>
+    </div>
+    <div class="example">
+      <div class="en">3. She is such a good teacher that everyone admires her.</div>
+      <div class="cn">她是如此好的一位老师，以至于大家都敬佩她。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">13</span><span class="q-text">划出状语从句并指出类型：He was so excited that he couldn't fall asleep.</span>
+      <div class="answer">答案：that he couldn't fall asleep（结果状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">14</span><span class="q-text">She was ______ tired ______ she could not move an inch.</span>
+      <div class="options">A. so, that &nbsp; B. such, that &nbsp; C. very, that &nbsp; D. so, as</div>
+      <div class="answer">答案：A（她太累了，以至于寸步难行。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">15</span><span class="tag tag-danger">易错</span><span class="q-text">It was ______ that she couldn't finish it by herself.</span>
+      <div class="options">A. so difficult a work &nbsp; B. such a difficult work &nbsp; C. so difficult work &nbsp; D. such difficult work</div>
+      <div class="answer">答案：D（work是不可数名词，用such修饰）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 六、条件状语从句 -->
+  <div class="card" id="condition">
+    <h2><span class="icon-box icon-condition">6</span>（六）条件状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>if（如果）、unless（除非，= if not）、as/so long as（只要）、on condition that（条件是）、as/so far as（就……而言）、if only（只要）
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. If he is not in the office, he must be out for lunch.</div>
+      <div class="cn">如果他不在办公室，那一定是出去吃午饭了。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. You may borrow the book so long as you keep it clean.</div>
+      <div class="cn">只要你保持书本整洁，就可以借这本书。</div>
+    </div>
+    <div class="example">
+      <div class="en">3. So far as I know, he will be away for three months.</div>
+      <div class="cn">据我所知，他将离开三个月。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">16</span><span class="q-text">划出状语从句并指出类型：I shall go to the park unless it rains.</span>
+      <div class="answer">答案：unless it rains（条件状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">17</span><span class="q-text">You'll miss the train ______ you hurry up.</span>
+      <div class="options">A. unless &nbsp; B. as &nbsp; C. if &nbsp; D. until</div>
+      <div class="answer">答案：A（除非你快点，否则你会错过火车。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">18</span><span class="tag tag-danger">易错</span><span class="q-text">______ he comes, we won't be able to go.</span>
+      <div class="options">A. Without &nbsp; B. Unless &nbsp; C. Except &nbsp; D. Even</div>
+      <div class="answer">答案：B（除非他来，否则我们无法出发。注意unless = if not）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 七、让步状语从句 -->
+  <div class="card" id="concession">
+    <h2><span class="icon-box icon-concession">7</span>（七）让步状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>although/though（虽然）、as（虽然，倒装）、even if/even though（即使）、however（无论怎样）、whatever（无论什么）、whether...or（无论……还是）、no matter who/when/what...（无论谁/何时/什么……）
+    </div>
+    <div class="note">
+      <strong>注意：</strong>①as引导让步状语从句需倒装（名词/形容词/副词+as+主语+谓语）；②although/though不能与but连用！
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. Though he is a child, he knows a lot.</div>
+      <div class="cn">虽然他还是个孩子，但他知道很多事情。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. Child as he is, he knows a lot.（as引导让步状语从句需倒装）</div>
+      <div class="cn">虽然他还是个孩子，但他知道很多事情。</div>
+    </div>
+    <div class="example">
+      <div class="en">3. Whatever (= No matter what) you say, I'll never change my mind.</div>
+      <div class="cn">无论你说什么，我都不会改变主意。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">19</span><span class="q-text">划出状语从句并指出类型：Child as she is, she knows a lot of things.</span>
+      <div class="answer">答案：Child as she is（让步状语从句，倒装结构）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">20</span><span class="tag tag-danger">易错</span><span class="q-text">Although it's raining, ______ are still working in the field.</span>
+      <div class="options">A. they &nbsp; B. but they &nbsp; C. and they &nbsp; D. so they</div>
+      <div class="answer">答案：A（although不能与but连用！）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">21</span><span class="q-text">They will never succeed, ______ hard they try.</span>
+      <div class="options">A. because &nbsp; B. however &nbsp; C. when &nbsp; D. since</div>
+      <div class="answer">答案：B（无论他们多么努力，都不会成功。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">22</span><span class="q-text">Busy ______ he was, he tried his best to help you.</span>
+      <div class="options">A. as &nbsp; B. when &nbsp; C. since &nbsp; D. for</div>
+      <div class="answer">答案：A（虽然他很忙，但他尽力帮助你。as引导让步状语从句倒装）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 八、方式状语从句 -->
+  <div class="card" id="manner">
+    <h2><span class="icon-box icon-manner">8</span>（八）方式状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>as（按照）、as if/as though（好像）、the way（以……方式）、rather than（而不是）
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. You must do the exercise as I show you.</div>
+      <div class="cn">你必须按照我演示的方式做练习。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. He acted as if nothing had happened.</div>
+      <div class="cn">他表现得好像什么都没发生过一样。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">23</span><span class="q-text">划出状语从句并指出类型：He talks as if he knew all about it.</span>
+      <div class="answer">答案：as if he knew all about it（方式状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">24</span><span class="q-text">划出状语从句并指出类型：We must do everything as he tells us.</span>
+      <div class="answer">答案：as he tells us（方式状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 九、比较状语从句 -->
+  <div class="card" id="comparison">
+    <h2><span class="icon-box icon-comparison">9</span>（九）比较状语从句</h2>
+    <div class="keywords">
+      <strong>引导词：</strong>than（比）、as...as（和……一样）、not as/so...as（不如……）、the more...the more（越……越……）
+    </div>
+    <h3>例句</h3>
+    <div class="example">
+      <div class="en">1. I have made a lot more mistakes than you have.</div>
+      <div class="cn">我犯的错误比你多得多。</div>
+    </div>
+    <div class="example">
+      <div class="en">2. He smokes cigarettes as expensive as he can afford.</div>
+      <div class="cn">他抽他能买得起的最贵的香烟。</div>
+    </div>
+    <div class="example">
+      <div class="en">3. The busier he is, the happier he feels.</div>
+      <div class="cn">他越忙，就越感到快乐。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">25</span><span class="q-text">划出状语从句并指出类型：The more I can do for the class, the happier I'll be.</span>
+      <div class="answer">答案：The more I can do for the class（比较状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">26</span><span class="q-text">划出状语从句并指出类型：India is much bigger than Japan.</span>
+      <div class="answer">答案：than Japan（比较状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">27</span><span class="tag tag-danger">易错</span><span class="q-text">After the new technique was introduced, the factory produced ______ tractors in 1988 as the year before.</span>
+      <div class="options">A. as twice many &nbsp; B. as many twice &nbsp; C. twice as many &nbsp; D. twice many as</div>
+      <div class="answer">答案：C（倍数词放在as...as结构前面：twice as many as）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 十、注意事项 -->
+  <div class="card" id="notes">
+    <h2><span class="icon-box icon-notes">10</span>（十）使用状语从句需注意的问题</h2>
+    <h3>1. 时态问题</h3>
+    <div class="keywords">在时间和条件从句中，主句是一般将来时，从句通常用一般现在时表示将来。</div>
+    <div class="example">
+      <div class="en">We'll go outing if it doesn't rain tomorrow.</div>
+      <div class="cn">如果明天不下雨，我们就去郊游。</div>
+    </div>
+    <div class="example">
+      <div class="en">I'll write to you as soon as I get to Shanghai.</div>
+      <div class="cn">我一到上海就给你写信。</div>
+    </div>
+    
+    <h3>2. 状语从句的省略</h3>
+    <div class="keywords">如果从句主语与主句主语一致（或为it），且谓语包含be动词，可省略"主语+be"。</div>
+    <div class="example">
+      <div class="en">When (he was) still a boy of ten, he had to work day and night.</div>
+      <div class="cn">当他还是个十岁的孩子时，就不得不日夜工作。</div>
+    </div>
+    <div class="example">
+      <div class="en">If (you are) asked, you may come in.</div>
+      <div class="cn">如果被问到，你可以进来。</div>
+    </div>
+    <div class="example">
+      <div class="en">If (it is) necessary, I'll explain to you again.</div>
+      <div class="cn">如果有必要，我会再给你解释一遍。</div>
+    </div>
+    
+    <h3>3. 区分不同从句</h3>
+    <div class="keywords">引导什么从句，不仅要根据连词，还要根据句子结构和句意来判别。</div>
+    <div class="example">
+      <div class="en">You are to find it <u>where you left it</u>.（地点状语从句）</div>
+      <div class="cn">你会在你放它的地方找到它。</div>
+    </div>
+    <div class="example">
+      <div class="en">Tell me the address <u>where he lives</u>.（定语从句，有先行词address）</div>
+      <div class="cn">告诉我他住的地址。</div>
+    </div>
+    <div class="example">
+      <div class="en">I don't know <u>where he came from</u>.（宾语从句）</div>
+      <div class="cn">我不知道他从哪里来。</div>
+    </div>
+    
+    <div class="practice-title">即时练习（点击题目查看答案）</div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">28</span><span class="tag tag-danger">易错</span><span class="q-text">He will come to call on you the moment he ______ his painting.</span>
+      <div class="options">A. will finish &nbsp; B. finished &nbsp; C. has finished &nbsp; D. had finished</div>
+      <div class="answer">答案：C（时间状语从句中，用现在完成时表示将来完成）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">29</span><span class="q-text">______ still half drunk, he made his way home.</span>
+      <div class="options">A. When &nbsp; B. Because &nbsp; C. Though &nbsp; D. As</div>
+      <div class="answer">答案：A（当他还是半醉状态时，他往家走。省略结构When (he was) still half drunk）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">30</span><span class="q-text">When you read the book, you'd better make a mark ______ you have any questions.</span>
+      <div class="options">A. at which &nbsp; B. at where &nbsp; C. the place &nbsp; D. where</div>
+      <div class="answer">答案：D（在有问题的地方做个标记。地点状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 综合练习 -->
+  <div class="section-title" id="practice">综合练习（点击题目查看答案）</div>
+  
+  <div class="card">
+    <h3>一、用横线划出下列句子中的状语从句，并指出是哪种状语从句</h3>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">1</span><span class="q-text">Even if I fail, I'll never lose heart.</span>
+      <div class="answer">答案：Even if I fail（让步状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">2</span><span class="q-text">Once you begin the work, you must continue.</span>
+      <div class="answer">答案：Once you begin the work（时间状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">3</span><span class="q-text">Now that you've come, you'd better have dinner with us.</span>
+      <div class="answer">答案：Now that you've come（原因状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">4</span><span class="q-text">He is such a good teacher that the students love and respect him.</span>
+      <div class="answer">答案：that the students love and respect him（结果状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">5</span><span class="q-text">As (So) long as you work hard, you can catch up with the other classmates.</span>
+      <div class="answer">答案：As (So) long as you work hard（条件状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">6</span><span class="q-text">No matter when you come, you are warmly welcome.</span>
+      <div class="answer">答案：No matter when you come（让步状语从句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>二、用适当的连词填空</h3>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">1</span><span class="q-text">Dr. Bethune came to China ______ he was fifty.</span>
+      <div class="answer">答案：when（白求恩五十岁时来到中国。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">2</span><span class="q-text">Let's begin our meeting ______ everyone is here.</span>
+      <div class="answer">答案：now that/since（既然大家都到了，我们就开始开会吧。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">3</span><span class="q-text">______ you go in China, you can see smiling faces.</span>
+      <div class="answer">答案：Wherever（无论你在中国哪里，都能看到笑脸。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">4</span><span class="q-text">They will help you ______ you meet with difficulty.</span>
+      <div class="answer">答案：whenever/if（无论何时/如果你遇到困难，他们都会帮助你。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">5</span><span class="q-text">______ we came to the university, we have learnt quite a lot.</span>
+      <div class="answer">答案：Since（自从我们来到大学，我们学到了很多。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">6</span><span class="q-text">We would try to get a car ______ we could all travel together more easily.</span>
+      <div class="answer">答案：so that/in order that（我们会试着弄辆车，以便我们能更方便地一起旅行。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">7</span><span class="tag tag-danger">易错</span><span class="q-text">Hard ______ he tried, he couldn't force the door open.</span>
+      <div class="answer">答案：as（虽然他努力尝试，但无法强行打开门。as引导让步状语从句倒装）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>三、选择填空</h3>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">1</span><span class="q-text">She will sing a song ______ she is asked.</span>
+      <div class="options">A. if &nbsp; B. unless &nbsp; C. for &nbsp; D. since</div>
+      <div class="answer">答案：A（如果被要求，她会唱一首歌。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">2</span><span class="q-text">______ you go, don't forget your people.</span>
+      <div class="options">A. Whenever &nbsp; B. However &nbsp; C. Wherever &nbsp; D. Whichever</div>
+      <div class="answer">答案：C（无论你去哪里，都不要忘记你的同胞。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">3</span><span class="q-text">______ she was very tired, she went on working.</span>
+      <div class="options">A. As &nbsp; B. Although &nbsp; C. Even &nbsp; D. In spite of</div>
+      <div class="answer">答案：B（虽然她很累，但她继续工作。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">4</span><span class="q-text">I learned a little Russian ______ I was at middle school.</span>
+      <div class="options">A. though &nbsp; B. although &nbsp; C. as if &nbsp; D. when</div>
+      <div class="answer">答案：D（我在中学时学了一点俄语。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">5</span><span class="q-text">______ we got to the station, the train had left already.</span>
+      <div class="options">A. If &nbsp; B. Unless &nbsp; C. Since &nbsp; D. When</div>
+      <div class="answer">答案：D（当我们到达车站时，火车已经离开了。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">6</span><span class="q-text">______ the rain stops, we'll set off for the station.</span>
+      <div class="options">A. Before &nbsp; B. Unless &nbsp; C. As soon as &nbsp; D. Though</div>
+      <div class="answer">答案：C（雨一停，我们就出发去车站。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">7</span><span class="q-text">We didn't go home ______ we finished the work.</span>
+      <div class="options">A. since &nbsp; B. until &nbsp; C. because &nbsp; D. though</div>
+      <div class="answer">答案：B（直到完成工作我们才回家。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">8</span><span class="q-text">I'll stay here ______ everyone else comes back.</span>
+      <div class="options">A. even if &nbsp; B. as though &nbsp; C. because &nbsp; D. until</div>
+      <div class="answer">答案：D（我会一直待在这里，直到其他人都回来。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">9</span><span class="q-text">Speak to him slowly ______ he may understand you better.</span>
+      <div class="options">A. since &nbsp; B. so that &nbsp; C. for &nbsp; D. because</div>
+      <div class="answer">答案：B（慢慢跟他说，以便他能更好地理解你。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">10</span><span class="q-text">I hurried ______ I wouldn't be late for class.</span>
+      <div class="options">A. since &nbsp; B. so that &nbsp; C. as if &nbsp; D. unless</div>
+      <div class="answer">答案：B（我匆匆赶路，以免上课迟到。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">11</span><span class="q-text">______ I catch a cold, I have pain in my back.</span>
+      <div class="options">A. Every time &nbsp; B. Though &nbsp; C. Even &nbsp; D. Where</div>
+      <div class="answer">答案：A（每次我感冒，背部都会疼。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">12</span><span class="q-text">Bring it nearer ______ I may see it better.</span>
+      <div class="options">A. although &nbsp; B. even though &nbsp; C. so that &nbsp; D. since</div>
+      <div class="answer">答案：C（把它拿近点，以便我能看得更清楚。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">13</span><span class="q-text">You may arrive in Beijing early ______ you mind taking the night train.</span>
+      <div class="options">A. that &nbsp; B. though &nbsp; C. unless &nbsp; D. if</div>
+      <div class="answer">答案：D（如果你愿意坐夜车，你可以早点到达北京。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">14</span><span class="q-text">More people will eat out in restaurants ______ they do today.</span>
+      <div class="options">A. than &nbsp; B. when &nbsp; C. while &nbsp; D. as</div>
+      <div class="answer">答案：A（更多的人会在餐馆吃饭，比今天多。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">15</span><span class="tag tag-danger">易错</span><span class="q-text">______ hard she tries, she can hardly avoid making mistakes in her homework.</span>
+      <div class="options">A. Much &nbsp; B. However &nbsp; C. As &nbsp; D. Although</div>
+      <div class="answer">答案：B（无论她多么努力，都很难避免作业出错。however + adj./adv. + 主语 + 谓语）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">16</span><span class="tag tag-danger">易错</span><span class="q-text">Poor ______ it may be, there is no place like home, ______ you may go.</span>
+      <div class="options">A. as; wherever &nbsp; B. though; whenever &nbsp; C. in spite of; when &nbsp; D. that; wherever</div>
+      <div class="answer">答案：A（虽然家可能很穷，但没有地方像家一样，无论你去哪里。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">17</span><span class="q-text">The child was ______ immediately after supper.</span>
+      <div class="options">A. enough tired to go to bed &nbsp; B. too tired to go to bed &nbsp; C. so tired that he went to bed &nbsp; D. very tired, he went to bed</div>
+      <div class="answer">答案：C（孩子太累了，晚饭后立刻去睡觉了。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">18</span><span class="q-text">The history of nursing ______ the history of man.</span>
+      <div class="options">A. as old as &nbsp; B. is old than &nbsp; C. that is as old as &nbsp; D. is as old as</div>
+      <div class="answer">答案：D（护理的历史和人类的历史一样悠久。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">19</span><span class="q-text">______ born in Chicago, the author was famous for his stories about New York.</span>
+      <div class="options">A. Since &nbsp; B. Once &nbsp; C. When &nbsp; D. Although</div>
+      <div class="answer">答案：D（虽然作者出生在芝加哥，但他以关于纽约的故事而闻名。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">20</span><span class="q-text">______ we stood at the top of the building, the people below were hardly visible.</span>
+      <div class="options">A. As &nbsp; B. Although &nbsp; C. Unless &nbsp; D. In spite of</div>
+      <div class="answer">答案：A（当我们站在楼顶时，下面的人几乎看不见。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">21</span><span class="tag tag-danger">易错</span><span class="q-text">Scarcely was George Washington in his teens ______ his father died.</span>
+      <div class="options">A. than &nbsp; B. as &nbsp; C. while &nbsp; D. when</div>
+      <div class="answer">答案：D（乔治·华盛顿刚十几岁，他父亲就去世了。scarcely...when结构）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">22</span><span class="q-text">______ David goes, he is welcome.</span>
+      <div class="options">A. Whichever &nbsp; B. However &nbsp; C. Wherever &nbsp; D. Whatever</div>
+      <div class="answer">答案：C（无论大卫去哪里，他都受欢迎。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">23</span><span class="q-text">Small ______ it is, the pen is a most useful tool.</span>
+      <div class="options">A. because &nbsp; B. so &nbsp; C. if &nbsp; D. as</div>
+      <div class="answer">答案：D（虽然笔很小，但它是一个非常有用的工具。as引导让步状语从句倒装）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">24</span><span class="tag tag-danger">易错</span><span class="q-text">The piano in the other shop will be ______, but ______.</span>
+      <div class="options">A. cheaper; not as better &nbsp; B. more cheap; not as better &nbsp; C. cheaper; not as good &nbsp; D. more cheap; not as good</div>
+      <div class="answer">答案：C（另一家店的钢琴会更便宜，但不如这家好。cheap比较级是cheaper，not as good as省略as）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">25</span><span class="tag tag-danger">易错</span><span class="q-text">John plays football ______, if not better than, David.</span>
+      <div class="options">A. as well &nbsp; B. as well as &nbsp; C. so well &nbsp; D. so well as</div>
+      <div class="answer">答案：B（约翰踢足球和戴维一样好，如果不比戴维更好的话。as well as修饰动词plays）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">26</span><span class="tag tag-danger">易错</span><span class="q-text">Although he is considered a great writer, ______.</span>
+      <div class="options">A. his works are not widely read &nbsp; B. but his works are not widely read &nbsp; C. however his works are not widely read &nbsp; D. still his works are not widely read</div>
+      <div class="answer">答案：A（虽然他被认为是一位伟大的作家，但他的作品并不广为流传。although不能与but/however连用）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">27</span><span class="q-text">______ the day went on, the weather got worse.</span>
+      <div class="options">A. With &nbsp; B. Since &nbsp; C. While &nbsp; D. As</div>
+      <div class="answer">答案：D（随着日子一天天过去，天气变得更糟了。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">28</span><span class="q-text">---What was the party like? ---Wonderful. It's years ______ I enjoyed myself so much.</span>
+      <div class="options">A. after &nbsp; B. when &nbsp; C. before &nbsp; D. since</div>
+      <div class="answer">答案：D（太棒了。我已经好多年没有这么开心了。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">29</span><span class="tag tag-danger">易错</span><span class="q-text">It was not ______ she took off her dark glasses ______ I realized she was a famous film star.</span>
+      <div class="options">A. when; that &nbsp; B. until; that &nbsp; C. until; when &nbsp; D. when; then</div>
+      <div class="answer">答案：B（直到她摘下墨镜，我才意识到她是一位著名的电影明星。not...until强调句）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">30</span><span class="q-text">If we work with a strong will, we can overcome any difficulty, ______ great it is.</span>
+      <div class="options">A. what &nbsp; B. how &nbsp; C. however &nbsp; D. whatever</div>
+      <div class="answer">答案：C（如果我们以坚强的意志工作，就能克服任何困难，无论困难有多大。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">31</span><span class="q-text">After the war, a new school building was put up ______ there had once been a theatre.</span>
+      <div class="options">A. that &nbsp; B. where &nbsp; C. which &nbsp; D. when</div>
+      <div class="answer">答案：B（战后，在曾经有剧院的地方建了一所新学校。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">32</span><span class="tag tag-danger">易错</span><span class="q-text">______, Mother will wait for him to have dinner together.</span>
+      <div class="options">A. However late is he &nbsp; B. However he is late &nbsp; C. However is he late &nbsp; D. However late he is</div>
+      <div class="answer">答案：D（无论他多晚回来，母亲都会等他一起吃晚饭。however + adj./adv. + 主语 + 谓语，不倒装）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">33</span><span class="q-text">______ difficult the task may be, we will try our best to complete it in time.</span>
+      <div class="options">A. No matter &nbsp; B. No wonder &nbsp; C. Though &nbsp; D. However</div>
+      <div class="answer">答案：D（无论任务多么困难，我们都会尽力按时完成。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+  
+  <div class="card">
+    <h3>四、新增练习题</h3>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">34</span><span class="tag tag-new">新增</span><span class="q-text">______ I admit that there are problems, I don't agree that they cannot be solved.</span>
+      <div class="options">A. While &nbsp; B. When &nbsp; C. As &nbsp; D. Since</div>
+      <div class="answer">答案：A（虽然我承认存在问题，但我不同意它们无法解决。while可表示让步）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+    <div class="question" onclick="toggleAnswer(this)">
+      <span class="q-num">35</span><span class="tag tag-new">新增</span><span class="q-text">He was so busy that he had no time to read, ______ he loved books very much.</span>
+      <div class="options">A. though &nbsp; B. because &nbsp; C. since &nbsp; D. as if</div>
+      <div class="answer">答案：A（他太忙了没时间读书，虽然他非常喜欢书。）</div>
+      <div class="answer-hint">点击显示答案</div>
+    </div>
+  </div>
+
+  <!-- 答案汇总 -->
+  <div class="answer-section" id="answers">
+    <h2>参考答案汇总</h2>
+    <div class="answer-group">
+      <h4>即时练习答案</h4>
+      <div class="answer-item">1-3（时间）: C, A, A</div>
+      <div class="answer-item">4-6（原因）: Since you are very busy（原因状语从句）, A, C</div>
+      <div class="answer-item">7-9（地点）: D, wherever she may be（地点状语从句）, D</div>
+      <div class="answer-item">10-12（目的）: A, so that he could catch up with his classmates（目的状语从句）, B</div>
+      <div class="answer-item">13-15（结果）: that he couldn't fall asleep（结果状语从句）, A, D</div>
+      <div class="answer-item">16-18（条件）: unless it rains（条件状语从句）, A, B</div>
+      <div class="answer-item">19-22（让步）: Child as she is（让步状语从句，倒装）, A, B, A</div>
+      <div class="answer-item">23-24（方式）: as if he knew all about it（方式状语从句）, as he tells us（方式状语从句）</div>
+      <div class="answer-item">25-27（比较）: The more I can do for the class（比较状语从句）, than Japan（比较状语从句）, C</div>
+      <div class="answer-item">28-30（注意）: C, A, D</div>
+    </div>
+    <div class="answer-group">
+      <h4>综合练习答案</h4>
+      <div class="answer-item">一、1-6: 让步, 时间, 原因, 结果, 条件, 让步</div>
+      <div class="answer-item">二、1-7: when, now that/since, Wherever, whenever/if, Since, so that/in order that, as</div>
+      <div class="answer-item">三、1-11: A, C, B, D, D, C, B, D, B, B, A</div>
+      <div class="answer-item">三、12-22: C, D, A, B, A, C, D, D, A, D, C</div>
+      <div class="answer-item">三、23-33: D, C, B, A, D, D, B, C, B, D, D</div>
+      <div class="answer-item">四、34-35: A, A</div>
+    </div>
+  </div>
+
+  <!-- 总结 -->
+  <div class="card summary-card">
+    <h2>状语从句要点总结</h2>
+    <h3>【易错点提醒】</h3>
+    <div class="tip-item">
+      <span class="tip-num">1</span>
+      <div class="tip-text"><strong>时态规则：</strong>时间/条件状语从句中，主句将来时→从句用现在时</div>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">2</span>
+      <div class="tip-text"><strong>连词冲突：</strong>although/though不能与but连用！</div>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">3</span>
+      <div class="tip-text"><strong>倒装结构：</strong>as引导让步状语从句需倒装（名词/形容词/副词+as+主语+谓语）</div>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">4</span>
+      <div class="tip-text"><strong>固定搭配：</strong>no sooner...than / hardly/scarcely...when（一……就）</div>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">5</span>
+      <div class="tip-text"><strong>倍数位置：</strong>倍数词放在as...as结构前面（如：twice as many as）</div>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">6</span>
+      <div class="tip-text"><strong>so vs such：</strong>so修饰形容词/副词，such修饰名词；work是不可数名词用such</div>
+    </div>
+    <div class="tip-item">
+      <span class="tip-num">7</span>
+      <div class="tip-text"><strong>however结构：</strong>however + adj./adv. + 主语 + 谓语（不倒装）</div>
+    </div>
+    
+    <h3>【时间安排建议】</h3>
+    <div class="time-plan">
+      <div class="time-item">
+        <div class="time-num">30-40</div>
+        <div class="time-label">分钟 · 语法讲解</div>
+      </div>
+      <div class="time-item">
+        <div class="time-num">10-15</div>
+        <div class="time-label">分钟 · 即时练习</div>
+      </div>
+      <div class="time-item">
+        <div class="time-num">15-20</div>
+        <div class="time-label">分钟 · 综合练习</div>
+      </div>
+      <div class="time-item">
+        <div class="time-num">5</div>
+        <div class="time-label">分钟 · 总结复习</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 文档下载区 -->
+  <div class="card download-card" id="download">
+    <h2>文档下载</h2>
+    <p style="color:#888;margin-bottom:20px;">输入密码后可下载完整Word文档，方便打印和离线学习</p>
+    
+    <div class="download-form">
+      <input type="password" id="pwdInput" placeholder="请输入密码" class="pwd-input">
+      <button onclick="checkPassword()" class="pwd-btn">验证密码</button>
+    </div>
+    
+    <div id="downloadArea" class="download-area" style="display:none;">
+      <div class="download-success">
+        <span class="success-icon">✓</span>
+        <span>密码正确！</span>
+      </div>
+      <a href="docs/状语从句_修改版.docx" download class="download-link">
+        <span class="download-icon">⬇</span>
+        下载 状语从句_修改版.docx
+      </a>
+    </div>
+    
+    <div id="errorMsg" class="error-msg" style="display:none;">
+      密码错误，请重新输入
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    <p>祝你学习愉快，高考顺利！</p>
+    <p>点击题目即可查看答案，再点击可隐藏</p>
+  </div>
+</div>
+
+<!-- 回到顶部 -->
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">TOP</button>
+
+<script>
+// 导航栏展开/收起
+function toggleNav() {
+  var navBar = document.getElementById('navBar');
+  var toggle = document.getElementById('navToggle');
+  navBar.classList.toggle('open');
+  toggle.classList.toggle('active');
+}
+
+// 点击题目显示/隐藏答案
+function toggleAnswer(el) {
+  var answer = el.querySelector('.answer');
+  var hint = el.querySelector('.answer-hint');
+  if (answer.classList.contains('show')) {
+    answer.classList.remove('show');
+    el.classList.remove('revealed');
+    if (hint) hint.textContent = '点击显示答案';
+  } else {
+    answer.classList.add('show');
+    el.classList.add('revealed');
+    if (hint) hint.textContent = '已显示答案（再点击隐藏）';
+  }
+}
+
+// 密码验证下载
+function checkPassword() {
+  var pwd = document.getElementById('pwdInput').value;
+  var downloadArea = document.getElementById('downloadArea');
+  var errorMsg = document.getElementById('errorMsg');
+  
+  // 密码：123（可自行修改）
+  if (pwd === '123') {
+    downloadArea.style.display = 'block';
+    errorMsg.style.display = 'none';
+  } else {
+    downloadArea.style.display = 'none';
+    errorMsg.style.display = 'block';
+    document.getElementById('pwdInput').value = '';
+  }
+}
+
+// 点击导航链接后自动收起导航
+document.querySelectorAll('.nav-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.getElementById('navBar').classList.remove('open');
+    document.getElementById('navToggle').classList.remove('active');
+  });
+});
+</script>
+</body>
+</html>
